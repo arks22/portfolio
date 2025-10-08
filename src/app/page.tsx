@@ -24,25 +24,25 @@ export default function Home() {
             <div className="hidden md:flex space-x-8">
               <a
                 href="#about"
-                className="text-gray-700 hover:text-blue-600 transition-colors"
+                className="text-gray-700 hover:text-primary transition-colors"
               >
                 About
               </a>
               <a
                 href="#experience"
-                className="text-gray-700 hover:text-blue-600 transition-colors"
+                className="text-gray-700 hover:text-primary transition-colors"
               >
                 Experience
               </a>
               <a
                 href="#projects"
-                className="text-gray-700 hover:text-blue-600 transition-colors"
+                className="text-gray-700 hover:text-primary transition-colors"
               >
                 Projects
               </a>
               <a
                 href="#contact"
-                className="text-gray-700 hover:text-blue-600 transition-colors"
+                className="text-gray-700 hover:text-primary transition-colors"
               >
                 Contact
               </a>
@@ -55,13 +55,13 @@ export default function Home() {
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">
           <div className="mb-8">
-            <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center">
+            <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-r from-primary to-primary/80 flex items-center justify-center">
               <UserIcon className="w-16 h-16 text-gray-900" />
             </div>
             <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-4">
               佐々木明良
             </h1>
-            <p className="text-xl md:text-2xl text-blue-600 mb-8">
+            <p className="text-xl md:text-2xl text-primary mb-8">
               Backend Engineer & AI-OCR SaaS Founder
             </p>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-12">
@@ -82,7 +82,7 @@ export default function Home() {
           </div>
 
           <div className="mt-16">
-            <ArrowDownIcon className="w-8 h-8 text-blue-500 mx-auto animate-bounce" />
+            <ArrowDownIcon className="w-8 h-8 text-primary mx-auto animate-bounce" />
           </div>
         </div>
       </section>
@@ -109,22 +109,22 @@ export default function Home() {
                 Cognitoを利用した課金モデル実装などが可能です。
               </p>
             </div>
-            <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+            <Card className="bg-gradient-to-br from-muted to-muted/50 border-border">
               <CardHeader>
                 <CardTitle className="text-gray-900">技術スタック</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-white rounded-lg p-4 text-center border border-blue-200">
+                  <div className="bg-white rounded-lg p-4 text-center border border-border">
                     <div className="text-gray-900 font-semibold">Java</div>
                   </div>
-                  <div className="bg-white rounded-lg p-4 text-center border border-blue-200">
+                  <div className="bg-white rounded-lg p-4 text-center border border-border">
                     <div className="text-gray-900 font-semibold">AWS</div>
                   </div>
-                  <div className="bg-white rounded-lg p-4 text-center border border-blue-200">
+                  <div className="bg-white rounded-lg p-4 text-center border border-border">
                     <div className="text-gray-900 font-semibold">Python</div>
                   </div>
-                  <div className="bg-white rounded-lg p-4 text-center border border-blue-200">
+                  <div className="bg-white rounded-lg p-4 text-center border border-border">
                     <div className="text-gray-900 font-semibold">AI/ML</div>
                   </div>
                 </div>
@@ -142,23 +142,25 @@ export default function Home() {
           </h2>
           <div className="relative">
             {/* Timeline line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-blue-500 to-blue-600"></div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-primary to-primary/80"></div>
 
             {/* Timeline items */}
             <div className="space-y-12">
               {/* Current Job */}
               <div className="relative flex items-center">
                 <div className="w-1/2 pr-8 text-right">
-                  <div className="bg-gradient-to-br from-blue-500/20 to-blue-600/20 rounded-2xl p-6 backdrop-blur-sm border border-white/10">
+                  <div className="bg-gradient-to-br from-primary/20 to-primary/30 rounded-2xl p-6 backdrop-blur-sm border border-white/10">
                     <div className="flex items-center justify-end mb-2">
-                      <span className="bg-blue-500 text-gray-900 px-3 py-1 rounded-full text-sm font-semibold">
+                      <span className="bg-primary text-gray-900 px-3 py-1 rounded-full text-sm font-semibold">
                         現在
                       </span>
                     </div>
                     <h3 className="text-xl font-semibold text-gray-900 mb-2">
                       株式会社インフキュリオン
                     </h3>
-                    <p className="text-blue-200 font-medium mb-2">メンバー</p>
+                    <p className="text-muted-foreground font-medium mb-2">
+                      メンバー
+                    </p>
                     <p className="text-gray-600 text-sm">2024年4月 - 現在</p>
                     <p className="text-gray-600 mt-3">
                       高成長を続ける金融サービスにおいて、マイクロサービスアーキテクチャを活用したバックエンド・インフラの設計・開発から保守・運用まで幅広く担当。
@@ -166,25 +168,25 @@ export default function Home() {
                     </p>
                   </div>
                 </div>
-                <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-blue-500 rounded-full border-4 border-white"></div>
+                <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
                 <div className="w-1/2 pl-8"></div>
               </div>
 
               {/* YOMLL */}
               <div className="relative flex items-center">
                 <div className="w-1/2 pr-8"></div>
-                <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-blue-500 rounded-full border-4 border-white"></div>
+                <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
                 <div className="w-1/2 pl-8">
-                  <div className="bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-2xl p-6 backdrop-blur-sm border border-white/10">
+                  <div className="bg-gradient-to-br from-primary/20 to-secondary/20 rounded-2xl p-6 backdrop-blur-sm border border-white/10">
                     <div className="flex items-center mb-2">
-                      <span className="bg-blue-500 text-gray-900 px-3 py-1 rounded-full text-sm font-semibold">
+                      <span className="bg-primary text-gray-900 px-3 py-1 rounded-full text-sm font-semibold">
                         現在
                       </span>
                     </div>
                     <h3 className="text-xl font-semibold text-gray-900 mb-2">
                       YOMLL（AI-OCRサービス）
                     </h3>
-                    <p className="text-blue-200 font-medium mb-2">
+                    <p className="text-muted-foreground font-medium mb-2">
                       創業者（副業）
                     </p>
                     <p className="text-gray-600 text-sm">2024年10月 - 現在</p>
@@ -195,7 +197,7 @@ export default function Home() {
                     </p>
                     <a
                       href="https://yomll.com"
-                      className="text-blue-300 hover:text-blue-200 transition-colors text-sm mt-2 inline-block"
+                      className="text-primary hover:text-muted-foreground transition-colors text-sm mt-2 inline-block"
                     >
                       https://yomll.com
                     </a>
@@ -295,8 +297,8 @@ export default function Home() {
             Projects
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-gradient-to-br from-blue-500/10 to-blue-600/10 rounded-2xl p-6 backdrop-blur-sm border border-white/10">
-              <div className="bg-gradient-to-r from-blue-400 to-blue-500 h-48 rounded-lg mb-4 flex items-center justify-center">
+            <div className="bg-gradient-to-br from-muted/50 to-muted/80 rounded-2xl p-6 backdrop-blur-sm border border-white/10">
+              <div className="bg-gradient-to-r from-primary/80 to-primary h-48 rounded-lg mb-4 flex items-center justify-center">
                 <CodeBracketIcon className="w-16 h-16 text-gray-900" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">
@@ -308,34 +310,34 @@ export default function Home() {
                 ドラッグ&ドロップでフォーマット作成、AIによるゼロショット学習を実装。
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
-                <span className="bg-blue-500/20 text-blue-200 px-2 py-1 rounded text-sm">
+                <span className="bg-primary/20 text-muted-foreground px-2 py-1 rounded text-sm">
                   Python
                 </span>
-                <span className="bg-blue-500/20 text-blue-200 px-2 py-1 rounded text-sm">
+                <span className="bg-primary/20 text-muted-foreground px-2 py-1 rounded text-sm">
                   AWS
                 </span>
-                <span className="bg-blue-500/20 text-blue-200 px-2 py-1 rounded text-sm">
+                <span className="bg-primary/20 text-muted-foreground px-2 py-1 rounded text-sm">
                   AI/ML
                 </span>
               </div>
               <div className="flex gap-4">
                 <a
                   href="https://yomll.com"
-                  className="text-blue-300 hover:text-blue-200 transition-colors"
+                  className="text-primary hover:text-muted-foreground transition-colors"
                 >
                   Live Demo
                 </a>
                 <a
                   href="#"
-                  className="text-blue-300 hover:text-blue-200 transition-colors"
+                  className="text-primary hover:text-muted-foreground transition-colors"
                 >
                   GitHub
                 </a>
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-blue-500/10 to-cyan-500/10 rounded-2xl p-6 backdrop-blur-sm border border-white/10">
-              <div className="bg-gradient-to-r from-blue-400 to-cyan-400 h-48 rounded-lg mb-4 flex items-center justify-center">
+            <div className="bg-gradient-to-br from-muted/50 to-secondary/50 rounded-2xl p-6 backdrop-blur-sm border border-white/10">
+              <div className="bg-gradient-to-r from-secondary to-primary h-48 rounded-lg mb-4 flex items-center justify-center">
                 <RocketLaunchIcon className="w-16 h-16 text-gray-900" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">
@@ -347,26 +349,26 @@ export default function Home() {
                 S3を活用したサーバレス基盤構築。
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
-                <span className="bg-blue-500/20 text-blue-200 px-2 py-1 rounded text-sm">
+                <span className="bg-primary/20 text-muted-foreground px-2 py-1 rounded text-sm">
                   Java
                 </span>
-                <span className="bg-blue-500/20 text-blue-200 px-2 py-1 rounded text-sm">
+                <span className="bg-primary/20 text-muted-foreground px-2 py-1 rounded text-sm">
                   AWS
                 </span>
-                <span className="bg-blue-500/20 text-blue-200 px-2 py-1 rounded text-sm">
+                <span className="bg-primary/20 text-muted-foreground px-2 py-1 rounded text-sm">
                   Serverless
                 </span>
               </div>
               <div className="flex gap-4">
                 <a
                   href="#"
-                  className="text-blue-300 hover:text-blue-200 transition-colors"
+                  className="text-primary hover:text-muted-foreground transition-colors"
                 >
                   Live Demo
                 </a>
                 <a
                   href="#"
-                  className="text-blue-300 hover:text-blue-200 transition-colors"
+                  className="text-primary hover:text-muted-foreground transition-colors"
                 >
                   GitHub
                 </a>
@@ -448,7 +450,9 @@ export default function Home() {
       {/* Footer */}
       <footer className="py-8 px-4 sm:px-6 lg:px-8 bg-gray-100 border-t border-gray-200">
         <div className="max-w-7xl mx-auto text-center">
-          <p className="text-gray-600">© 2024 佐々木明良. All rights reserved.</p>
+          <p className="text-gray-600">
+            © 2024 佐々木明良. All rights reserved.
+          </p>
         </div>
       </footer>
     </div>
