@@ -62,13 +62,13 @@ export function TimelineItem({
           {type === "period" ? (
             // 期間のある項目：長い線と開始・終了点
             <>
-              <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white top-0"></div>
-              <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white bottom-0"></div>
-              <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-primary"></div>
+              <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white top-0 z-10"></div>
+              <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white bottom-0 z-10"></div>
+              <div className="absolute left-1/2 transform -translate-x-1/2 w-2 h-full bg-primary z-0"></div>
             </>
           ) : (
-            // 単発のイベント：点のみ
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+            // 単発のイベント：点のみ（四角形で区別）
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-lg border-4 border-white z-10"></div>
           )}
           <div className="w-1/2 pl-8"></div>
         </>
@@ -78,13 +78,13 @@ export function TimelineItem({
           {type === "period" ? (
             // 期間のある項目：長い線と開始・終了点
             <>
-              <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white top-0"></div>
-              <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white bottom-0"></div>
-              <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-primary"></div>
+              <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white top-0 z-10"></div>
+              <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white bottom-0 z-10"></div>
+              <div className="absolute left-1/2 transform -translate-x-1/2 w-2 h-full bg-primary z-0"></div>
             </>
           ) : (
-            // 単発のイベント：点のみ
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+            // 単発のイベント：点のみ（四角形で区別）
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-lg border-4 border-white z-10"></div>
           )}
           <div className="w-1/2 pl-8">
             <div

@@ -128,6 +128,8 @@ export default function Home() {
                   description={item.description}
                   status={item.status}
                   statusColor={item.statusColor}
+                  cardBgColor={item.cardBgColor}
+                  type={item.type}
                   isLeft={item.isLeft}
                   url={item.url}
                 />
