@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio | arks22",
+  title: "Portfolio | 佐々木明良",
   description: "Backend Engineer & AI-OCR SaaS Founder - Java×AWSマイクロサービスと生成AI×OCRのSaaS開発",
 };
 
