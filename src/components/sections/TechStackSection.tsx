@@ -2,6 +2,17 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const techStack = [
   {
+    name: "Vibe Coding",
+    focus: "Claude Code, Codex, Cursor",
+    metrics: [
+      { label: "Sessions", value: "プレースホルダ" },
+      { label: "Teams", value: "プレースホルダ" },
+      { label: "Retention", value: "プレースホルダ" },
+    ],
+    evidence:
+      "プレースホルダ：Vibe Coding を取り入れたチーム運営を実践し、開発者体験の向上を推進。",
+  },
+  {
     name: "Java",
     focus: "Backend / Microservices",
     metrics: [
@@ -20,7 +31,7 @@ const techStack = [
       { label: "Latency", value: "<200ms" },
     ],
     evidence:
-      "プレースホルダ：API Gateway / Lambda を中心に、DynamoDB・Cognito・Step Functions などを組み合わせたマイクロサービスを運用。",
+      ",プレースホルダ：API Gateway / Lambda を中心に、DynamoDB・Cognito・Step Functions などを組み合わせたマイクロサービスを運用。",
   },
   {
     name: "Python",
