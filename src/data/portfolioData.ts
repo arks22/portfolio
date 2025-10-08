@@ -85,6 +85,20 @@ export const experienceData = [
     isLeft: true,
     icon: "BookOpen"
   },
+  {
+    title: "OSS 開発 • 運用",
+    subtitle: "CLIコマンド作者",
+    description:
+      "tmux のセッション操作を一発で行える CLI ツールをOSSとして公開。fzfベースのインターフェイスを実装し、GitHub スター38を獲得。",
+    status: "2019年 - 2022年",
+    statusColor: "bg-gray-900",
+    cardBgColor: "bg-white",
+    type: "event",
+    eventDate: "2020-06",
+    isLeft: true,
+    icon: "Code",
+    url: "https://github.com/arks22/tmuximum",
+  },
 ];
 
 // Projects data
