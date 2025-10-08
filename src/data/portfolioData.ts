@@ -9,6 +9,7 @@ export const experienceData = [
     status: "2024年4月 - 現在",
     statusColor: "bg-blue-500",
     cardBgColor: "bg-gradient-to-br from-blue-50 to-blue-100",
+    type: "period",
     isLeft: true,
   },
   {
@@ -20,6 +21,7 @@ export const experienceData = [
     status: "2024年10月 - 現在",
     statusColor: "bg-green-500",
     cardBgColor: "bg-gradient-to-br from-green-50 to-green-100",
+    type: "period",
     isLeft: false,
     url: "https://yomll.com",
   },
@@ -32,6 +34,7 @@ export const experienceData = [
     status: "2022年4月 - 2024年3月",
     statusColor: "bg-purple-500",
     cardBgColor: "bg-gradient-to-br from-purple-50 to-purple-100",
+    type: "period",
     isLeft: true,
   },
   {
@@ -43,6 +46,7 @@ export const experienceData = [
     status: "2022年9月",
     statusColor: "bg-yellow-500",
     cardBgColor: "bg-gradient-to-br from-yellow-50 to-yellow-100",
+    type: "event",
     isLeft: false,
   },
   {
@@ -54,6 +58,7 @@ export const experienceData = [
     status: "2018年4月 - 2022年3月",
     statusColor: "bg-orange-500",
     cardBgColor: "bg-gradient-to-br from-orange-50 to-orange-100",
+    type: "period",
     isLeft: true,
   },
 ];

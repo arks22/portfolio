@@ -9,6 +9,7 @@ interface TimelineItemProps {
   statusColor: string;
   cardBgColor: string;
   isLeft: boolean;
+  type: "period" | "event"; // 期間のある項目か単発のイベントか
   icon?: ReactNode;
   url?: string;
 }
@@ -22,6 +23,7 @@ export function TimelineItem({
   statusColor,
   cardBgColor,
   isLeft,
+  type,
   icon,
   url,
 }: TimelineItemProps) {
@@ -30,7 +32,9 @@ export function TimelineItem({
       {isLeft ? (
         <>
           <div className="w-1/2 pr-8 text-right">
-            <div className={`${cardBgColor} rounded-2xl p-6 backdrop-blur-sm border border-border shadow-lg`}>
+            <div
+              className={`${cardBgColor} rounded-2xl p-6 backdrop-blur-sm border border-border shadow-lg`}
+            >
               <div className="flex items-center justify-end mb-2">
                 <span
                   className={`${statusColor} text-white px-3 py-1 rounded-full text-sm font-semibold`}
@@ -38,7 +42,9 @@ export function TimelineItem({
                   {status}
                 </span>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">{title}</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                {title}
+              </h3>
               <p className="text-muted-foreground font-medium mb-2">
                 {subtitle}
               </p>
@@ -53,15 +59,37 @@ export function TimelineItem({
               )}
             </div>
           </div>
-          <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+          {type === "period" ? (
+            // 期間のある項目：長い線と開始・終了点
+            <>
+              <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white top-0"></div>
+              <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white bottom-0"></div>
+              <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-primary"></div>
+            </>
+          ) : (
+            // 単発のイベント：点のみ
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+          )}
           <div className="w-1/2 pl-8"></div>
         </>
       ) : (
         <>
           <div className="w-1/2 pr-8"></div>
-          <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+          {type === "period" ? (
+            // 期間のある項目：長い線と開始・終了点
+            <>
+              <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white top-0"></div>
+              <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white bottom-0"></div>
+              <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-primary"></div>
+            </>
+          ) : (
+            // 単発のイベント：点のみ
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+          )}
           <div className="w-1/2 pl-8">
-            <div className={`${cardBgColor} rounded-2xl p-6 backdrop-blur-sm border border-border shadow-lg`}>
+            <div
+              className={`${cardBgColor} rounded-2xl p-6 backdrop-blur-sm border border-border shadow-lg`}
+            >
               <div className="flex items-center mb-2">
                 <span
                   className={`${statusColor} text-white px-3 py-1 rounded-full text-sm font-semibold`}
@@ -69,7 +97,9 @@ export function TimelineItem({
                   {status}
                 </span>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">{title}</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                {title}
+              </h3>
               <p className="text-muted-foreground font-medium mb-2">
                 {subtitle}
               </p>
