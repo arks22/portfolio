@@ -117,14 +117,4 @@ export const contactLinks = [
     href: "mailto:arks22@example.com",
     variant: "default" as const,
   },
-  {
-    label: "GitHub",
-    href: "https://github.com/arks22",
-    variant: "outline" as const,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/arks22",
-    variant: "outline" as const,
-  },
 ];

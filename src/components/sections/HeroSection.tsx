@@ -1,10 +1,7 @@
-import {
-  ArrowDownIcon,
-  CodeBracketIcon,
-  RocketLaunchIcon,
-} from "@heroicons/react/24/outline";
+import { ArrowDownIcon } from "@heroicons/react/24/outline";
 import { Button } from "@/components/ui/button";
 import { ProfileImage } from "@/components/ProfileImage";
+import Image from "next/image";
 
 export function HeroSection() {
   return (
@@ -30,13 +27,71 @@ export function HeroSection() {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button size="lg" className="text-lg px-8 py-4">
-            <RocketLaunchIcon className="w-5 h-5 mr-2" />
-            プロジェクトを見る
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="text-lg px-8 py-4"
+          >
+            <a
+              href="https://github.com/arks22"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2"
+            >
+              <Image
+                src="/github-mark/github-mark.svg"
+                alt="GitHub"
+                width={24}
+                height={24}
+                className="h-5 w-5"
+              />
+              GitHub
+            </a>
           </Button>
-          <Button variant="outline" size="lg" className="text-lg px-8 py-4">
-            <CodeBracketIcon className="w-5 h-5 mr-2" />
-            コードを見る
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="text-lg px-8 py-4"
+          >
+            <a
+              href="https://qiita.com/arks22"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2"
+            >
+              <Image
+                src="/qiita-icon-png/qiita-icon.png"
+                alt="Qiita"
+                width={24}
+                height={24}
+                className="h-5 w-5"
+              />
+              Qiita
+            </a>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="text-lg px-8 py-4"
+          >
+            <a
+              href="https://www.wantedly.com/id/arks22"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2"
+            >
+              <Image
+                src="/WantedlyCorporateLogo/Mark/Color/RGB/Wantedly_Mark_LightBG.svg"
+                alt="Wantedly"
+                width={24}
+                height={24}
+                className="h-5 w-5"
+              />
+              Wantedly
+            </a>
           </Button>
         </div>
 
@@ -47,4 +102,3 @@ export function HeroSection() {
     </section>
   );
 }
-
