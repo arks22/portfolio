@@ -4,18 +4,17 @@ import {
   RocketLaunchIcon,
 } from "@heroicons/react/24/outline";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProfileImage } from "@/components/ProfileImage";
 import { ProjectCard } from "@/components/ProjectCard";
 import { TimelineItem } from "@/components/TimelineItem";
 import { Navigation } from "@/components/Navigation";
 import { ContactSection } from "@/components/ContactSection";
-import { experienceData, projectsData, contactLinks } from "@/data/portfolioData";
+import {
+  experienceData,
+  projectsData,
+  contactLinks,
+} from "@/data/portfolioData";
 
 export default function Home() {
   return (
@@ -117,7 +116,7 @@ export default function Home() {
           <div className="relative">
             {/* Timeline line */}
             <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-primary to-primary/80"></div>
-            
+
             {/* Timeline items */}
             <div className="space-y-12">
               {experienceData.map((item, index) => (
@@ -167,7 +166,9 @@ export default function Home() {
       {/* Footer */}
       <footer className="py-8 px-4 sm:px-6 lg:px-8 bg-gray-100 border-t border-gray-200">
         <div className="max-w-7xl mx-auto text-center">
-          <p className="text-gray-600">© 2024 佐々木明良. All rights reserved.</p>
+          <p className="text-gray-600">
+            © 2024 佐々木明良. All rights reserved.
+          </p>
         </div>
       </footer>
     </div>
