@@ -39,27 +39,31 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
   const periods = items
     .filter(
       (item): item is TimelinePeriodItem =>
-        item.type === "period" && item.startDate && item.endDate
+        item.type === "period" &&
+        Boolean(item.startDate) &&
+        Boolean(item.endDate)
     )
     .sort((a, b) => {
-      const endDiff = clampToCurrent(b.endDate) - clampToCurrent(a.endDate);
+      const endDiff = clampToCurrent(b.endDate!) - clampToCurrent(a.endDate!);
       if (endDiff !== 0) {
         return endDiff;
       }
-      return parseDate(b.startDate) - parseDate(a.startDate);
+      return parseDate(b.startDate!) - parseDate(a.startDate!);
     });
 
   const events = items
     .filter(
       (item): item is TimelineEventItem =>
-        item.type === "event" && item.eventDate
+        item.type === "event" && Boolean(item.eventDate)
     )
-    .sort((a, b) => clampToCurrent(a.eventDate) - clampToCurrent(b.eventDate));
+    .sort(
+      (a, b) => clampToCurrent(a.eventDate!) - clampToCurrent(b.eventDate!)
+    );
 
   const timelineEntries = periods.map((period) => ({
     period,
-    startIndex: parseDate(period.startDate),
-    endIndex: clampToCurrent(period.endDate),
+    startIndex: parseDate(period.startDate!),
+    endIndex: clampToCurrent(period.endDate!),
     events: [] as Array<{ data: TimelineEventItem; index: number }>,
   }));
 
@@ -68,9 +72,10 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
       return;
     }
 
-    const eventIndex = clampToCurrent(event.eventDate);
+    const eventIndex = clampToCurrent(event.eventDate!);
     const parent = timelineEntries.find(
-      ({ startIndex, endIndex }) => eventIndex >= startIndex && eventIndex <= endIndex
+      ({ startIndex, endIndex }) =>
+        eventIndex >= startIndex && eventIndex <= endIndex
     );
 
     if (parent) {
@@ -135,21 +140,23 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
     const side: "left" | "right" = index % 2 === 0 ? "left" : "right";
 
     const endIdx = dateIndex.get(entry.endIndex) ?? 0;
-    let periodTop =
-      dateToPosition.get(entry.endIndex) ?? TIMELINE_PADDING;
-    const requiredTop = Math.max(periodTop, sideOccupiedBottom[side] + SIDE_GAP);
+    let periodTop = dateToPosition.get(entry.endIndex) ?? TIMELINE_PADDING;
+    const requiredTop = Math.max(
+      periodTop,
+      sideOccupiedBottom[side] + SIDE_GAP
+    );
     if (requiredTop > periodTop) {
       shiftDates(endIdx, requiredTop - periodTop);
       periodTop = requiredTop;
     }
 
-    const startIdx =
-      dateIndex.get(entry.startIndex) ??
-      sortedDates.length - 1;
+    const startIdx = dateIndex.get(entry.startIndex) ?? sortedDates.length - 1;
     let periodBottomBase =
-      dateToPosition.get(entry.startIndex) ??
-      periodTop + MIN_SEGMENT_HEIGHT;
-    let baseHeight = Math.max(periodBottomBase - periodTop, MIN_SEGMENT_HEIGHT);
+      dateToPosition.get(entry.startIndex) ?? periodTop + MIN_SEGMENT_HEIGHT;
+    const baseHeight = Math.max(
+      periodBottomBase - periodTop,
+      MIN_SEGMENT_HEIGHT
+    );
 
     const eventCount = entry.events.length;
     const requiredHeightForEvents =
@@ -169,8 +176,7 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
 
     orderedEvents.forEach((event) => {
       const baseCenter =
-        (dateToPosition.get(event.index) ?? periodTop) -
-        periodTop;
+        (dateToPosition.get(event.index) ?? periodTop) - periodTop;
       const minCenter =
         PERIOD_CARD_HEIGHT + EVENT_TOP_MARGIN + EVENT_CARD_HEIGHT / 2;
       let center = Math.max(baseCenter, minCenter);
@@ -187,8 +193,7 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
         center + EVENT_CARD_HEIGHT / 2 + PERIOD_BOTTOM_MARGIN >
         periodHeight
       ) {
-        periodHeight =
-          center + EVENT_CARD_HEIGHT / 2 + PERIOD_BOTTOM_MARGIN;
+        periodHeight = center + EVENT_CARD_HEIGHT / 2 + PERIOD_BOTTOM_MARGIN;
       }
 
       eventsWithLayout.push({
@@ -199,15 +204,14 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
     });
 
     const periodBottom = periodTop + periodHeight;
-    periodBottomBase =
-      dateToPosition.get(entry.startIndex) ?? periodBottom;
+    periodBottomBase = dateToPosition.get(entry.startIndex) ?? periodBottom;
     const bottomDelta = periodBottom - periodBottomBase;
     if (bottomDelta > 0) {
       shiftDates(startIdx, bottomDelta);
     }
 
     timeline.push({
-      period: entry.period,
+      period: entry.period as TimelinePeriodItem,
       layout: {
         top: periodTop,
         height: periodHeight,
@@ -262,10 +266,7 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
             </div>
           </div>
 
-          <div
-            className="relative"
-            style={{ height: `${timelineHeight}px` }}
-          >
+          <div className="relative" style={{ height: `${timelineHeight}px` }}>
             {adjustedTimeline.map(({ period, layout, events }) => (
               <TimelineItem
                 key={`${period.title}-${period.startDate}`}

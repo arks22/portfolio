@@ -15,23 +15,25 @@ export interface PeriodItem {
   status: string;
   statusColor: string;
   cardBgColor: string;
-  lineColor?: string;
+  lineColor: string;
+  type: string;
   startDate: string;
   endDate: string;
+  isLeft: boolean;
   url?: string;
-  icon?: string;
+  icon: string;
 }
 
 export interface EventItem {
   title: string;
-  subtitle: string;
   description: string;
   status: string;
   statusColor: string;
   cardBgColor: string;
+  type: string;
   eventDate: string;
-  url?: string;
-  icon?: string;
+  isLeft: boolean;
+  icon: string;
 }
 
 export interface TimelineLayout {
@@ -72,7 +74,7 @@ export function TimelineItem({ period, layout, events }: TimelineItemProps) {
       ? { paddingRight: `${CARD_GAP_PX}px` }
       : { paddingLeft: `${CARD_GAP_PX}px` };
   const IconComponent =
-    period.icon && period.icon in periodIconMap
+    period.icon in periodIconMap
       ? periodIconMap[period.icon as keyof typeof periodIconMap]
       : undefined;
 
@@ -85,12 +87,16 @@ export function TimelineItem({ period, layout, events }: TimelineItemProps) {
         {/* 期間カード */}
         <div
           className={`absolute top-0 ${
-            layout.side === "left" ? "right-1/2 justify-end" : "left-1/2 justify-start"
+            layout.side === "left"
+              ? "right-1/2 justify-end"
+              : "left-1/2 justify-start"
           } flex`}
           style={{ width: "calc(50% - 2rem)", ...sidePaddingStyle }}
         >
           <div
-            className={`${period.cardBgColor} w-full max-w-xl rounded-2xl p-6 backdrop-blur-sm border border-border shadow-lg ${
+            className={`${
+              period.cardBgColor
+            } w-full max-w-xl rounded-2xl p-6 backdrop-blur-sm border border-border shadow-lg ${
               layout.side === "left" ? "ml-auto" : ""
             }`}
           >
@@ -109,8 +115,14 @@ export function TimelineItem({ period, layout, events }: TimelineItemProps) {
                 {period.status}
               </span>
             </div>
-            <p className="text-muted-foreground font-medium mb-1 text-left">{period.subtitle}</p>
-            <p className="text-gray-600 leading-relaxed text-left">{period.description}</p>
+            {period.subtitle && (
+              <p className="text-muted-foreground font-medium mb-1 text-left">
+                {period.subtitle}
+              </p>
+            )}
+            <p className="text-gray-600 leading-relaxed text-left">
+              {period.description}
+            </p>
             {period.url && (
               <a
                 href={period.url}
@@ -157,7 +169,7 @@ export function TimelineItem({ period, layout, events }: TimelineItemProps) {
               ? { paddingRight: `${CARD_GAP_PX}px` }
               : { paddingLeft: `${CARD_GAP_PX}px` };
           const EventIcon =
-            event.data.icon && event.data.icon in periodIconMap
+            event.data.icon in periodIconMap
               ? periodIconMap[event.data.icon as keyof typeof periodIconMap]
               : undefined;
 
@@ -206,20 +218,9 @@ export function TimelineItem({ period, layout, events }: TimelineItemProps) {
                       {event.data.status}
                     </span>
                   </div>
-                  <p className="text-muted-foreground text-sm mb-1 text-left">
-                    {event.data.subtitle}
-                  </p>
                   <p className="text-gray-600 text-sm leading-relaxed text-left">
                     {event.data.description}
                   </p>
-                  {event.data.url && (
-                    <a
-                      href={event.data.url}
-                      className="text-primary hover:text-muted-foreground transition-colors text-xs mt-2 inline-block"
-                    >
-                      {event.data.url}
-                    </a>
-                  )}
                 </div>
               </div>
             </div>
