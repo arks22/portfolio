@@ -1,6 +1,6 @@
-import { ReactNode } from "react";
+import { ReactNode, CSSProperties } from "react";
 
-interface TimelineItemProps {
+export interface PeriodItem {
   title: string;
   subtitle: string;
   period: string;
@@ -9,208 +9,201 @@ interface TimelineItemProps {
   statusColor: string;
   cardBgColor: string;
   lineColor?: string;
-  isLeft: boolean;
-  type: "period" | "event";
-  startDate?: string;
-  endDate?: string;
-  eventDate?: string;
-  icon?: ReactNode;
+  startDate: string;
+  endDate: string;
   url?: string;
 }
 
-// 日付を数値に変換する関数
-function parseDate(dateStr: string): number {
-  const [year, month] = dateStr.split("-").map(Number);
-  return year * 12 + month - 1; // 月を0ベースの数値に変換
+export interface EventItem {
+  title: string;
+  subtitle: string;
+  period: string;
+  description: string;
+  status: string;
+  statusColor: string;
+  cardBgColor: string;
+  eventDate: string;
+  url?: string;
 }
 
-// イベントが期間内にあるかチェックし、位置を計算する関数
-function calculateEventPosition(
-  eventDate: string,
-  periods: Array<{ startDate: string; endDate: string; title: string }>
-): { isInPeriod: boolean; parentPeriod?: string; position?: number } {
-  const eventTime = parseDate(eventDate);
-
-  for (const period of periods) {
-    const startTime = parseDate(period.startDate);
-    const endTime = parseDate(period.endDate);
-
-    if (eventTime >= startTime && eventTime <= endTime) {
-      // 期間内での相対位置を計算（0-100%）
-      const totalDuration = endTime - startTime;
-      const eventOffset = eventTime - startTime;
-      const position = (eventOffset / totalDuration) * 100;
-
-      return {
-        isInPeriod: true,
-        parentPeriod: period.title,
-        position: Math.max(10, Math.min(90, position)), // 10-90%の範囲に制限
-      };
-    }
-  }
-
-  return { isInPeriod: false };
+export interface TimelineLayout {
+  top: number;
+  height: number;
+  side: "left" | "right";
 }
 
-export function TimelineItem({
-  title,
-  subtitle,
-  period,
-  description,
-  status,
-  statusColor,
-  cardBgColor,
-  lineColor,
-  isLeft,
-  type,
-  startDate,
-  endDate,
-  eventDate,
-  icon,
-  url,
-}: TimelineItemProps) {
-  // 期間データを取得（実際の実装では、親コンポーネントから渡すべき）
-  const periods = [
-    {
-      startDate: "2022-04",
-      endDate: "2024-03",
-      title: "新潟大学大学院自然科学研究科",
-    },
-    { startDate: "2018-04", endDate: "2022-03", title: "新潟大学" },
-    {
-      startDate: "2024-04",
-      endDate: "2024-12",
-      title: "株式会社インフキュリオン",
-    },
-    {
-      startDate: "2024-10",
-      endDate: "2024-12",
-      title: "YOMLL（AI-OCRサービス）",
-    },
-  ];
+export interface TimelineEventWithLayout {
+  data: EventItem;
+  offset: number;
+  side: "left" | "right";
+}
 
-  let eventPosition = null;
-  if (type === "event" && eventDate) {
-    eventPosition = calculateEventPosition(eventDate, periods);
-  }
+interface TimelineItemProps {
+  period: PeriodItem;
+  layout: TimelineLayout;
+  events: TimelineEventWithLayout[];
+  icon?: ReactNode;
+}
+
+const LINE_OFFSET_PX = 32;
+const CARD_GAP_PX = LINE_OFFSET_PX + 16;
+
+export function TimelineItem({ period, layout, events, icon }: TimelineItemProps) {
+  const lineOffset = layout.side === "left" ? -LINE_OFFSET_PX : LINE_OFFSET_PX;
+  const lineColorClass = period.lineColor ?? "bg-primary";
+  const sidePaddingStyle: CSSProperties =
+    layout.side === "left"
+      ? { paddingRight: `${CARD_GAP_PX}px` }
+      : { paddingLeft: `${CARD_GAP_PX}px` };
 
   return (
-    <div className="relative flex items-center">
-      {isLeft ? (
-        <>
-          <div className="w-1/2 pr-8 text-right">
+    <div
+      className="absolute inset-x-0"
+      style={{ top: `${layout.top}px`, height: `${layout.height}px` }}
+    >
+      <div className="relative h-full">
+        {/* 期間カード */}
+        <div
+          className={`absolute top-0 ${
+            layout.side === "left" ? "right-1/2 justify-end" : "left-1/2 justify-start"
+          } flex`}
+          style={{ width: "calc(50% - 2rem)", ...sidePaddingStyle }}
+        >
+          <div
+            className={`${period.cardBgColor} w-full max-w-md rounded-2xl p-6 backdrop-blur-sm border border-border shadow-lg ${
+              layout.side === "left" ? "ml-auto text-right" : ""
+            }`}
+          >
             <div
-              className={`${cardBgColor} rounded-2xl p-6 backdrop-blur-sm border border-border shadow-lg`}
+              className={`flex items-center ${layout.side === "left" ? "justify-end" : ""} mb-2`}
             >
-              <div className="flex items-center justify-end mb-2">
-                <span
-                  className={`${statusColor} text-white px-3 py-1 rounded-full text-sm font-semibold`}
-                >
-                  {status}
-                </span>
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                {title}
-              </h3>
-              <p className="text-muted-foreground font-medium mb-2">
-                {subtitle}
-              </p>
-              <p className="text-gray-600 mt-3">{description}</p>
-              {url && (
-                <a
-                  href={url}
-                  className="text-primary hover:text-muted-foreground transition-colors text-sm mt-2 inline-block"
-                >
-                  {url}
-                </a>
-              )}
+              <span
+                className={`${period.statusColor} text-white px-3 py-1 rounded-full text-sm font-semibold`}
+              >
+                {period.status}
+              </span>
             </div>
+            <h3 className="text-xl font-semibold text-gray-900 mb-1 flex items-center gap-2">
+              {layout.side === "left" && icon}
+              {period.title}
+              {layout.side === "right" && icon}
+            </h3>
+            <p className="text-muted-foreground font-medium mb-1">{period.subtitle}</p>
+            <p className="text-sm text-gray-500 mb-3">{period.period}</p>
+            <p className="text-gray-600 leading-relaxed">{period.description}</p>
+            {period.url && (
+              <a
+                href={period.url}
+                className="text-primary hover:text-muted-foreground transition-colors text-sm mt-3 inline-block"
+              >
+                {period.url}
+              </a>
+            )}
           </div>
-          {type === "period" ? (
-            // 期間のある項目：色付きの線と開始・終了点
-            <>
-              <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white top-0 z-10"></div>
-              <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white bottom-0 z-10"></div>
-              {/* 色付きの線（メインのタイムラインの隣に表示） */}
-              <div
-                className={`absolute left-1/2 transform translate-x-2 w-3 h-full ${lineColor} z-5 rounded-full`}
-              ></div>
-            </>
-          ) : (
-            // 単発のイベント：期間内に配置
-            <>
-              {eventPosition?.isInPeriod ? (
-                // 期間内のイベント：親期間の線内に配置
-                <div
-                  className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-lg border-4 border-white z-10"
-                  style={{ top: `${eventPosition.position}%` }}
-                ></div>
-              ) : (
-                // 期間外のイベント：通常の位置
-                <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-lg border-4 border-white z-10"></div>
-              )}
-            </>
-          )}
-          <div className="w-1/2 pl-8"></div>
-        </>
-      ) : (
-        <>
-          <div className="w-1/2 pr-8"></div>
-          {type === "period" ? (
-            // 期間のある項目：色付きの線と開始・終了点
-            <>
-              <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white top-0 z-10"></div>
-              <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white bottom-0 z-10"></div>
-              {/* 色付きの線（メインのタイムラインの隣に表示） */}
-              <div
-                className={`absolute left-1/2 transform -translate-x-5 w-3 h-full ${lineColor} z-5 rounded-full`}
-              ></div>
-            </>
-          ) : (
-            // 単発のイベント：期間内に配置
-            <>
-              {eventPosition?.isInPeriod ? (
-                // 期間内のイベント：親期間の線内に配置
-                <div
-                  className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-lg border-4 border-white z-10"
-                  style={{ top: `${eventPosition.position}%` }}
-                ></div>
-              ) : (
-                // 期間外のイベント：通常の位置
-                <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-lg border-4 border-white z-10"></div>
-              )}
-            </>
-          )}
-          <div className="w-1/2 pl-8">
+        </div>
+
+        {/* シンボルと色付きライン */}
+        <div className="absolute left-1/2 top-0 bottom-0 pointer-events-none">
+          <div
+            className={`absolute z-20 w-4 h-4 rounded-full border-4 border-white ${lineColorClass}`}
+            style={{
+              top: 0,
+              left: `calc(50% + ${lineOffset}px)`,
+              transform: "translate(-50%, -50%)",
+            }}
+          />
+          <div
+            className={`absolute z-20 w-4 h-4 rounded-full border-4 border-white ${lineColorClass}`}
+            style={{
+              bottom: 0,
+              left: `calc(50% + ${lineOffset}px)`,
+              transform: "translate(-50%, 50%)",
+            }}
+          />
+          <div
+            className={`absolute top-0 bottom-0 rounded-full ${lineColorClass}`}
+            style={{
+              left: `calc(50% + ${lineOffset}px)`,
+              transform: "translateX(-50%)",
+              width: "4px",
+            }}
+          />
+        </div>
+
+        {/* イベント */}
+        {events.map((event, index) => {
+          const eventPaddingStyle: CSSProperties =
+            event.side === "left"
+              ? { paddingRight: `${CARD_GAP_PX}px` }
+              : { paddingLeft: `${CARD_GAP_PX}px` };
+
+          return (
             <div
-              className={`${cardBgColor} rounded-2xl p-6 backdrop-blur-sm border border-border shadow-lg`}
+              key={`${event.data.title}-${index}`}
+              className="absolute inset-x-0"
+              style={{ top: `${event.offset}px` }}
             >
-              <div className="flex items-center mb-2">
-                <span
-                  className={`${statusColor} text-white px-3 py-1 rounded-full text-sm font-semibold`}
+              <div
+                className={`absolute w-4 h-4 rounded-full border-4 border-white z-30 ${
+                  event.data.statusColor
+                }`}
+                style={{
+                  left: "50%",
+                  transform: "translate(-50%, -50%)",
+                }}
+              />
+              <div
+                className={`absolute ${
+                  event.side === "left"
+                    ? "right-1/2 justify-end"
+                    : "left-1/2 justify-start"
+                } flex`}
+                style={{
+                  width: "calc(50% - 2rem)",
+                  transform: "translateY(-50%)",
+                  ...eventPaddingStyle,
+                }}
+              >
+                <div
+                  className={`${event.data.cardBgColor} w-full max-w-sm rounded-xl p-5 border border-border shadow-md ${
+                    event.side === "left" ? "ml-auto text-right" : ""
+                  }`}
                 >
-                  {status}
-                </span>
+                  <div
+                    className={`flex items-center ${
+                      event.side === "left" ? "justify-end" : ""
+                    } mb-2`}
+                  >
+                    <span
+                      className={`${event.data.statusColor} text-white px-3 py-1 rounded-full text-xs font-semibold`}
+                    >
+                      {event.data.status}
+                    </span>
+                  </div>
+                  <h4 className="text-lg font-semibold text-gray-900 mb-1">
+                    {event.data.title}
+                  </h4>
+                  <p className="text-muted-foreground text-sm mb-1">
+                    {event.data.subtitle}
+                  </p>
+                  <p className="text-xs text-gray-500 mb-2">{event.data.period}</p>
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    {event.data.description}
+                  </p>
+                  {event.data.url && (
+                    <a
+                      href={event.data.url}
+                      className="text-primary hover:text-muted-foreground transition-colors text-xs mt-2 inline-block"
+                    >
+                      {event.data.url}
+                    </a>
+                  )}
+                </div>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                {title}
-              </h3>
-              <p className="text-muted-foreground font-medium mb-2">
-                {subtitle}
-              </p>
-              <p className="text-gray-600 mt-3">{description}</p>
-              {url && (
-                <a
-                  href={url}
-                  className="text-primary hover:text-muted-foreground transition-colors text-sm mt-2 inline-block"
-                >
-                  {url}
-                </a>
-              )}
             </div>
-          </div>
-        </>
-      )}
+          );
+        })}
+      </div>
     </div>
   );
 }
