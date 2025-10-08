@@ -24,19 +24,25 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
   const MAX_SEGMENT_HEIGHT = 180;
   const PIXELS_PER_MONTH = 3;
   const SIDE_GAP = 12;
-  const PERIOD_CARD_HEIGHT = 280;
+  const PERIOD_CARD_HEIGHT = 220;
   const PERIOD_BOTTOM_MARGIN = 32;
-  const EVENT_CARD_HEIGHT = 300;
+  const EVENT_CARD_HEIGHT = 110;
   const EVENT_VERTICAL_GAP = 32;
   const EVENT_TOP_MARGIN = 12;
+  const currentMonthIndex = (() => {
+    const now = new Date();
+    return now.getFullYear() * 12 + now.getMonth();
+  })();
+  const clampToCurrent = (dateStr: string) =>
+    Math.min(parseDate(dateStr), currentMonthIndex);
 
   const periods = items
     .filter(
       (item): item is TimelinePeriodItem =>
-        item.type === "period" && Boolean(item.startDate) && Boolean(item.endDate)
+        item.type === "period" && item.startDate && item.endDate
     )
     .sort((a, b) => {
-      const endDiff = parseDate(b.endDate) - parseDate(a.endDate);
+      const endDiff = clampToCurrent(b.endDate) - clampToCurrent(a.endDate);
       if (endDiff !== 0) {
         return endDiff;
       }
@@ -46,18 +52,15 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
   const events = items
     .filter(
       (item): item is TimelineEventItem =>
-        item.type === "event" && Boolean(item.eventDate)
+        item.type === "event" && item.eventDate
     )
-    .sort((a, b) => {
-      if (!a.eventDate || !b.eventDate) {
-        return 0;
-      }
-      return parseDate(a.eventDate) - parseDate(b.eventDate);
-    });
+    .sort((a, b) => clampToCurrent(a.eventDate) - clampToCurrent(b.eventDate));
 
   const timelineEntries = periods.map((period) => ({
     period,
-    events: [] as TimelineEventItem[],
+    startIndex: parseDate(period.startDate),
+    endIndex: clampToCurrent(period.endDate),
+    events: [] as Array<{ data: TimelineEventItem; index: number }>,
   }));
 
   events.forEach((event) => {
@@ -65,30 +68,22 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
       return;
     }
 
-    const eventIndex = parseDate(event.eventDate);
-    const parent = timelineEntries.find(({ period }) => {
-      const startIndex = parseDate(period.startDate);
-      const endIndex = parseDate(period.endDate);
-      return eventIndex >= startIndex && eventIndex <= endIndex;
-    });
+    const eventIndex = clampToCurrent(event.eventDate);
+    const parent = timelineEntries.find(
+      ({ startIndex, endIndex }) => eventIndex >= startIndex && eventIndex <= endIndex
+    );
 
     if (parent) {
-      parent.events.push(event);
+      parent.events.push({ data: event, index: eventIndex });
     }
-  });
-
-  timelineEntries.forEach((entry) => {
-    entry.events.sort(
-      (a, b) => parseDate(a.eventDate) - parseDate(b.eventDate)
-    );
   });
 
   const datePoints = new Set<number>();
   timelineEntries.forEach((entry) => {
-    datePoints.add(parseDate(entry.period.startDate));
-    datePoints.add(parseDate(entry.period.endDate));
+    datePoints.add(entry.startIndex);
+    datePoints.add(entry.endIndex);
     entry.events.forEach((event) => {
-      datePoints.add(parseDate(event.eventDate));
+      datePoints.add(event.index);
     });
   });
 
@@ -139,9 +134,9 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
   timelineEntries.forEach((entry, index) => {
     const side: "left" | "right" = index % 2 === 0 ? "left" : "right";
 
-    const endIdx = dateIndex.get(parseDate(entry.period.endDate)) ?? 0;
+    const endIdx = dateIndex.get(entry.endIndex) ?? 0;
     let periodTop =
-      dateToPosition.get(parseDate(entry.period.endDate)) ?? TIMELINE_PADDING;
+      dateToPosition.get(entry.endIndex) ?? TIMELINE_PADDING;
     const requiredTop = Math.max(periodTop, sideOccupiedBottom[side] + SIDE_GAP);
     if (requiredTop > periodTop) {
       shiftDates(endIdx, requiredTop - periodTop);
@@ -149,10 +144,10 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
     }
 
     const startIdx =
-      dateIndex.get(parseDate(entry.period.startDate)) ??
+      dateIndex.get(entry.startIndex) ??
       sortedDates.length - 1;
     let periodBottomBase =
-      dateToPosition.get(parseDate(entry.period.startDate)) ??
+      dateToPosition.get(entry.startIndex) ??
       periodTop + MIN_SEGMENT_HEIGHT;
     let baseHeight = Math.max(periodBottomBase - periodTop, MIN_SEGMENT_HEIGHT);
 
@@ -168,15 +163,13 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
 
     let periodHeight = Math.max(baseHeight, requiredHeightForEvents);
 
-    const orderedEvents = [...entry.events].sort(
-      (a, b) => parseDate(b.eventDate) - parseDate(a.eventDate)
-    );
+    const orderedEvents = [...entry.events].sort((a, b) => b.index - a.index);
 
     const eventsWithLayout: TimelineEventWithLayout[] = [];
 
     orderedEvents.forEach((event) => {
       const baseCenter =
-        (dateToPosition.get(parseDate(event.eventDate)) ?? periodTop) -
+        (dateToPosition.get(event.index) ?? periodTop) -
         periodTop;
       const minCenter =
         PERIOD_CARD_HEIGHT + EVENT_TOP_MARGIN + EVENT_CARD_HEIGHT / 2;
@@ -199,7 +192,7 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
       }
 
       eventsWithLayout.push({
-        data: event,
+        data: event.data,
         offset: center,
         side,
       });
@@ -207,7 +200,7 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
 
     const periodBottom = periodTop + periodHeight;
     periodBottomBase =
-      dateToPosition.get(parseDate(entry.period.startDate)) ?? periodBottom;
+      dateToPosition.get(entry.startIndex) ?? periodBottom;
     const bottomDelta = periodBottom - periodBottomBase;
     if (bottomDelta > 0) {
       shiftDates(startIdx, bottomDelta);

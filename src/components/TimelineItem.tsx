@@ -1,9 +1,16 @@
-import { ReactNode, CSSProperties } from "react";
+import { CSSProperties } from "react";
+import {
+  Briefcase,
+  Rocket,
+  GraduationCap,
+  Trophy,
+  Mic,
+  BookOpen,
+} from "lucide-react";
 
 export interface PeriodItem {
   title: string;
   subtitle: string;
-  period: string;
   description: string;
   status: string;
   statusColor: string;
@@ -12,18 +19,19 @@ export interface PeriodItem {
   startDate: string;
   endDate: string;
   url?: string;
+  icon?: string;
 }
 
 export interface EventItem {
   title: string;
   subtitle: string;
-  period: string;
   description: string;
   status: string;
   statusColor: string;
   cardBgColor: string;
   eventDate: string;
   url?: string;
+  icon?: string;
 }
 
 export interface TimelineLayout {
@@ -42,19 +50,31 @@ interface TimelineItemProps {
   period: PeriodItem;
   layout: TimelineLayout;
   events: TimelineEventWithLayout[];
-  icon?: ReactNode;
 }
 
 const LINE_OFFSET_PX = 32;
 const CARD_GAP_PX = LINE_OFFSET_PX + 16;
 
-export function TimelineItem({ period, layout, events, icon }: TimelineItemProps) {
+const periodIconMap = {
+  Briefcase,
+  Rocket,
+  GraduationCap,
+  Trophy,
+  Mic,
+  BookOpen,
+} as const;
+
+export function TimelineItem({ period, layout, events }: TimelineItemProps) {
   const lineOffset = layout.side === "left" ? -LINE_OFFSET_PX : LINE_OFFSET_PX;
   const lineColorClass = "bg-gray-300";
   const sidePaddingStyle: CSSProperties =
     layout.side === "left"
       ? { paddingRight: `${CARD_GAP_PX}px` }
       : { paddingLeft: `${CARD_GAP_PX}px` };
+  const IconComponent =
+    period.icon && period.icon in periodIconMap
+      ? periodIconMap[period.icon as keyof typeof periodIconMap]
+      : undefined;
 
   return (
     <div
@@ -71,26 +91,26 @@ export function TimelineItem({ period, layout, events, icon }: TimelineItemProps
         >
           <div
             className={`${period.cardBgColor} w-full max-w-xl rounded-2xl p-6 backdrop-blur-sm border border-border shadow-lg ${
-              layout.side === "left" ? "ml-auto text-right" : ""
+              layout.side === "left" ? "ml-auto" : ""
             }`}
           >
-            <div
-            className={`flex items-center ${layout.side === "left" ? "justify-end" : ""} mb-2`}
-            >
-              <span
-                className="bg-gray-900 text-white px-3 py-1 rounded-full text-sm font-semibold"
-              >
+            <div className="flex items-center justify-between gap-4 mb-3">
+              <div className="flex items-center gap-2 text-left">
+                {IconComponent && (
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gray-100 text-gray-500">
+                    <IconComponent className="h-3.5 w-3.5" strokeWidth={2} />
+                  </span>
+                )}
+                <h3 className="text-xl font-semibold text-gray-900">
+                  {period.title}
+                </h3>
+              </div>
+              <span className="bg-gray-900 text-white px-3 py-1 rounded-full text-sm font-semibold whitespace-nowrap">
                 {period.status}
               </span>
             </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-1 flex items-center gap-2">
-              {layout.side === "left" && icon}
-              {period.title}
-              {layout.side === "right" && icon}
-            </h3>
-            <p className="text-muted-foreground font-medium mb-1">{period.subtitle}</p>
-            <p className="text-sm text-gray-500 mb-3">{period.period}</p>
-            <p className="text-gray-600 leading-relaxed">{period.description}</p>
+            <p className="text-muted-foreground font-medium mb-1 text-left">{period.subtitle}</p>
+            <p className="text-gray-600 leading-relaxed text-left">{period.description}</p>
             {period.url && (
               <a
                 href={period.url}
@@ -136,6 +156,10 @@ export function TimelineItem({ period, layout, events, icon }: TimelineItemProps
             event.side === "left"
               ? { paddingRight: `${CARD_GAP_PX}px` }
               : { paddingLeft: `${CARD_GAP_PX}px` };
+          const EventIcon =
+            event.data.icon && event.data.icon in periodIconMap
+              ? periodIconMap[event.data.icon as keyof typeof periodIconMap]
+              : undefined;
 
           return (
             <div
@@ -164,28 +188,28 @@ export function TimelineItem({ period, layout, events, icon }: TimelineItemProps
               >
                 <div
                   className={`bg-white w-full max-w-lg rounded-xl p-5 border border-border shadow-md ${
-                    event.side === "left" ? "ml-auto text-right" : ""
+                    event.side === "left" ? "ml-auto" : ""
                   }`}
                 >
-                  <div
-                    className={`flex items-center ${
-                      event.side === "left" ? "justify-end" : ""
-                    } mb-2`}
-                  >
-                    <span
-                      className="bg-gray-900 text-white px-3 py-1 rounded-full text-xs font-semibold"
-                    >
+                  <div className="flex items-center justify-between gap-3 mb-2">
+                    <div className="flex items-center gap-2">
+                      {EventIcon && (
+                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gray-100 text-gray-500">
+                          <EventIcon className="h-3.5 w-3.5" strokeWidth={2} />
+                        </span>
+                      )}
+                      <h4 className="text-lg font-semibold text-gray-900 text-left">
+                        {event.data.title}
+                      </h4>
+                    </div>
+                    <span className="bg-gray-900 text-white px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
                       {event.data.status}
                     </span>
                   </div>
-                  <h4 className="text-lg font-semibold text-gray-900 mb-1">
-                    {event.data.title}
-                  </h4>
-                  <p className="text-muted-foreground text-sm mb-1">
+                  <p className="text-muted-foreground text-sm mb-1 text-left">
                     {event.data.subtitle}
                   </p>
-                  <p className="text-xs text-gray-500 mb-2">{event.data.period}</p>
-                  <p className="text-gray-600 text-sm leading-relaxed">
+                  <p className="text-gray-600 text-sm leading-relaxed text-left">
                     {event.data.description}
                   </p>
                   {event.data.url && (
