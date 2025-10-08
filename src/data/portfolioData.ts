@@ -6,8 +6,9 @@ export const experienceData = [
     period: "2024年4月 - 現在",
     description:
       "高成長を続ける金融サービスにおいて、マイクロサービスアーキテクチャを活用したバックエンド・インフラの設計・開発から保守・運用まで幅広く担当。AI-OCRの導入などAI技術を用いた機能拡張にも携わっています。",
-    status: "現在",
+    status: "2024年4月 - 現在",
     statusColor: "bg-blue-500",
+    cardBgColor: "bg-gradient-to-br from-blue-50 to-blue-100",
     isLeft: true,
   },
   {
@@ -16,8 +17,9 @@ export const experienceData = [
     period: "2024年10月 - 現在",
     description:
       "「あらゆる帳票を誰でも簡単にデータ化できる」をコンセプトに、生成AIを活用したOCR SaaSを立ち上げ、現在リリースして運用中。小規模事業者からエンタープライズまで使いやすいUI/UXを追求。",
-    status: "現在",
+    status: "2024年10月 - 現在",
     statusColor: "bg-green-500",
+    cardBgColor: "bg-gradient-to-br from-green-50 to-green-100",
     isLeft: false,
     url: "https://yomll.com",
   },
@@ -27,18 +29,20 @@ export const experienceData = [
     period: "2022年4月 - 2024年3月",
     description:
       "修士では学部で培った深層学習の知識をさらに発展させ、未来の太陽の姿を「動画予測」という技術を用いて予測・生成する研究。三次元CNNや、CNNを内包したRNNなどの技術を活用。国際学会での口頭発表も実施。",
-    status: "2024年3月",
+    status: "2022年4月 - 2024年3月",
     statusColor: "bg-purple-500",
+    cardBgColor: "bg-gradient-to-br from-purple-50 to-purple-100",
     isLeft: true,
   },
   {
     title: "ハッカソン型インターン",
     subtitle: "優勝",
-    period: "パーソルプロセス&テクノロジー",
+    period: "2022年9月",
     description:
       "チーム開発でのハッカソンに参加し、優勝を獲得。限られた時間内でのプロダクト開発とプレゼンテーション能力を発揮。",
     status: "2022年9月",
     statusColor: "bg-yellow-500",
+    cardBgColor: "bg-gradient-to-br from-yellow-50 to-yellow-100",
     isLeft: false,
   },
   {
@@ -47,8 +51,9 @@ export const experienceData = [
     period: "2018年4月 - 2022年3月",
     description:
       "宇宙情報工学系の研究室に在籍し、「深層学習を使った太陽フィラメントの領域検出」というテーマで研究。深層学習の基礎を学び、画像認識技術の実装経験を積みました。",
-    status: "2022年3月",
+    status: "2018年4月 - 2022年3月",
     statusColor: "bg-orange-500",
+    cardBgColor: "bg-gradient-to-br from-orange-50 to-orange-100",
     isLeft: true,
   },
 ];
