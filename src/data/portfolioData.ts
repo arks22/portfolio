@@ -17,7 +17,7 @@ export const experienceData = [
   },
   {
     title: "YOMLL（OCRサービス）立ち上げ",
-    subtitle: "創業者（副業）",
+    subtitle: "個人開発",
     description:
       "「あらゆる帳票を誰でも簡単にデータ化できる」をコンセプトに、生成AIを活用したOCR SaaSを立ち上げ、現在リリースして運用中。小規模事業者からエンタープライズまで使いやすいUI/UXを追求。",
     status: "2024年10月 - 現在",
