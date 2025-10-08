@@ -9,7 +9,10 @@ export const experienceData = [
     status: "2024年4月 - 現在",
     statusColor: "bg-blue-500",
     cardBgColor: "bg-gradient-to-br from-blue-50 to-blue-100",
+    lineColor: "bg-blue-500",
     type: "period",
+    startDate: "2024-04",
+    endDate: "2024-12", // 現在を2024年12月として仮定
     isLeft: true,
   },
   {
@@ -21,7 +24,10 @@ export const experienceData = [
     status: "2024年10月 - 現在",
     statusColor: "bg-green-500",
     cardBgColor: "bg-gradient-to-br from-green-50 to-green-100",
+    lineColor: "bg-green-500",
     type: "period",
+    startDate: "2024-10",
+    endDate: "2024-12",
     isLeft: false,
     url: "https://yomll.com",
   },
@@ -34,7 +40,10 @@ export const experienceData = [
     status: "2022年4月 - 2024年3月",
     statusColor: "bg-purple-500",
     cardBgColor: "bg-gradient-to-br from-purple-50 to-purple-100",
+    lineColor: "bg-purple-500",
     type: "period",
+    startDate: "2022-04",
+    endDate: "2024-03",
     isLeft: true,
   },
   {
@@ -47,6 +56,7 @@ export const experienceData = [
     statusColor: "bg-yellow-500",
     cardBgColor: "bg-gradient-to-br from-yellow-50 to-yellow-100",
     type: "event",
+    eventDate: "2022-09",
     isLeft: false,
   },
   {
@@ -58,7 +68,10 @@ export const experienceData = [
     status: "2018年4月 - 2022年3月",
     statusColor: "bg-orange-500",
     cardBgColor: "bg-gradient-to-br from-orange-50 to-orange-100",
+    lineColor: "bg-orange-500",
     type: "period",
+    startDate: "2018-04",
+    endDate: "2022-03",
     isLeft: true,
   },
 ];

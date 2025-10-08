@@ -129,7 +129,11 @@ export default function Home() {
                   status={item.status}
                   statusColor={item.statusColor}
                   cardBgColor={item.cardBgColor}
+                  lineColor={item.lineColor}
                   type={item.type}
+                  startDate={item.startDate}
+                  endDate={item.endDate}
+                  eventDate={item.eventDate}
                   isLeft={item.isLeft}
                   url={item.url}
                 />
