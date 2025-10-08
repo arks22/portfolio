@@ -50,7 +50,7 @@ const CARD_GAP_PX = LINE_OFFSET_PX + 16;
 
 export function TimelineItem({ period, layout, events, icon }: TimelineItemProps) {
   const lineOffset = layout.side === "left" ? -LINE_OFFSET_PX : LINE_OFFSET_PX;
-  const lineColorClass = period.lineColor ?? "bg-primary";
+  const lineColorClass = "bg-gray-300";
   const sidePaddingStyle: CSSProperties =
     layout.side === "left"
       ? { paddingRight: `${CARD_GAP_PX}px` }
@@ -70,15 +70,15 @@ export function TimelineItem({ period, layout, events, icon }: TimelineItemProps
           style={{ width: "calc(50% - 2rem)", ...sidePaddingStyle }}
         >
           <div
-            className={`${period.cardBgColor} w-full max-w-md rounded-2xl p-6 backdrop-blur-sm border border-border shadow-lg ${
+            className={`${period.cardBgColor} w-full max-w-xl rounded-2xl p-6 backdrop-blur-sm border border-border shadow-lg ${
               layout.side === "left" ? "ml-auto text-right" : ""
             }`}
           >
             <div
-              className={`flex items-center ${layout.side === "left" ? "justify-end" : ""} mb-2`}
+            className={`flex items-center ${layout.side === "left" ? "justify-end" : ""} mb-2`}
             >
               <span
-                className={`${period.statusColor} text-white px-3 py-1 rounded-full text-sm font-semibold`}
+                className="bg-gray-900 text-white px-3 py-1 rounded-full text-sm font-semibold"
               >
                 {period.status}
               </span>
@@ -144,9 +144,7 @@ export function TimelineItem({ period, layout, events, icon }: TimelineItemProps
               style={{ top: `${event.offset}px` }}
             >
               <div
-                className={`absolute w-4 h-4 rounded-full border-4 border-white z-30 ${
-                  event.data.statusColor
-                }`}
+                className="absolute w-4 h-4 rounded-full border-4 border-white z-30 bg-gray-900"
                 style={{
                   left: "50%",
                   transform: "translate(-50%, -50%)",
@@ -165,7 +163,7 @@ export function TimelineItem({ period, layout, events, icon }: TimelineItemProps
                 }}
               >
                 <div
-                  className={`${event.data.cardBgColor} w-full max-w-sm rounded-xl p-5 border border-border shadow-md ${
+                  className={`bg-white w-full max-w-lg rounded-xl p-5 border border-border shadow-md ${
                     event.side === "left" ? "ml-auto text-right" : ""
                   }`}
                 >
@@ -175,7 +173,7 @@ export function TimelineItem({ period, layout, events, icon }: TimelineItemProps
                     } mb-2`}
                   >
                     <span
-                      className={`${event.data.statusColor} text-white px-3 py-1 rounded-full text-xs font-semibold`}
+                      className="bg-gray-900 text-white px-3 py-1 rounded-full text-xs font-semibold"
                     >
                       {event.data.status}
                     </span>

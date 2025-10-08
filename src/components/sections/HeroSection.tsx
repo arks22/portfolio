@@ -14,9 +14,12 @@ export function HeroSection() {
             size={128}
             className="w-32 h-32 mx-auto mb-6"
           />
-          <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-4">
-            佐々木明良
+          <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-2">
+            佐々木 明良
           </h1>
+          <p className="text-sm md:text-base text-gray-500 mb-6">
+            Akira SASAKI
+          </p>
           <p className="text-xl md:text-2xl text-primary mb-8">
             Backend Engineer & AI-OCR SaaS Founder
           </p>

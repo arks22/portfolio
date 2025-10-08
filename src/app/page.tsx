@@ -4,10 +4,10 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { TechStackSection } from "@/components/sections/TechStackSection";
 import {
   experienceData,
   projectsData,
-  contactLinks,
 } from "@/data/portfolioData";
 
 export default function Home() {
@@ -17,8 +17,9 @@ export default function Home() {
       <HeroSection />
       <AboutSection />
       <ExperienceSection items={experienceData} />
+      <TechStackSection />
       <ProjectsSection projects={projectsData} />
-      <ContactSection links={contactLinks} />
+      <ContactSection />
 
       <footer className="py-8 px-4 sm:px-6 lg:px-8 bg-gray-100 border-t border-gray-200">
         <div className="max-w-7xl mx-auto text-center">

@@ -22,8 +22,6 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
               icon={<CodeBracketIcon className="w-16 h-16 text-gray-900" />}
               gradientFrom={project.gradientFrom}
               gradientTo={project.gradientTo}
-              liveDemoUrl={project.liveDemoUrl}
-              githubUrl={project.githubUrl}
             />
           ))}
         </div>
@@ -31,4 +29,3 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     </section>
   );
 }
-

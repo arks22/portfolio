@@ -8,8 +8,6 @@ interface ProjectCardProps {
   icon: ReactNode;
   gradientFrom: string;
   gradientTo: string;
-  liveDemoUrl?: string;
-  githubUrl?: string;
 }
 
 export function ProjectCard({
@@ -18,9 +16,7 @@ export function ProjectCard({
   technologies,
   icon,
   gradientFrom,
-  gradientTo,
-  liveDemoUrl = "#",
-  githubUrl = "#"
+  gradientTo
 }: ProjectCardProps) {
   return (
     <Card className="bg-gradient-to-br from-muted/50 to-muted/80 border-border">
@@ -34,26 +30,12 @@ export function ProjectCard({
         <p className="text-gray-600 mb-4">
           {description}
         </p>
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex flex-wrap gap-2">
           {technologies.map((tech, index) => (
             <span key={index} className="bg-primary/20 text-muted-foreground px-2 py-1 rounded text-sm">
               {tech}
             </span>
           ))}
-        </div>
-        <div className="flex gap-4">
-          <a
-            href={liveDemoUrl}
-            className="text-primary hover:text-muted-foreground transition-colors"
-          >
-            Live Demo
-          </a>
-          <a
-            href={githubUrl}
-            className="text-primary hover:text-muted-foreground transition-colors"
-          >
-            GitHub
-          </a>
         </div>
       </CardContent>
     </Card>

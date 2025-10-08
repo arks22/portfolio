@@ -5,6 +5,7 @@ interface NavigationProps {
 export function Navigation({ className = "" }: NavigationProps) {
   const navItems = [
     { href: "#about", label: "About" },
+    { href: "#tech", label: "Tech" },
     { href: "#experience", label: "Experience" },
     { href: "#projects", label: "Projects" },
     { href: "#contact", label: "Contact" },
