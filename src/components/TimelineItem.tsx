@@ -21,7 +21,7 @@ export function TimelineItem({
   statusColor,
   isLeft,
   icon,
-  url
+  url,
 }: TimelineItemProps) {
   return (
     <div className="relative flex items-center">
@@ -30,16 +30,25 @@ export function TimelineItem({
           <div className="w-1/2 pr-8 text-right">
             <div className="bg-gradient-to-br from-primary/20 to-primary/30 rounded-2xl p-6 backdrop-blur-sm border border-border">
               <div className="flex items-center justify-end mb-2">
-                <span className={`${statusColor} text-gray-900 px-3 py-1 rounded-full text-sm font-semibold`}>
+                <span
+                  className={`${statusColor} text-white px-3 py-1 rounded-full text-sm font-semibold`}
+                >
                   {status}
                 </span>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">{title}</h3>
-              <p className="text-muted-foreground font-medium mb-2">{subtitle}</p>
+              <h3 className="text-xl font-semibold text-white mb-2">
+                {title}
+              </h3>
+              <p className="text-muted-foreground font-medium mb-2">
+                {subtitle}
+              </p>
               <p className="text-gray-600 text-sm">{period}</p>
               <p className="text-gray-600 mt-3">{description}</p>
               {url && (
-                <a href={url} className="text-primary hover:text-muted-foreground transition-colors text-sm mt-2 inline-block">
+                <a
+                  href={url}
+                  className="text-primary hover:text-muted-foreground transition-colors text-sm mt-2 inline-block"
+                >
                   {url}
                 </a>
               )}
@@ -55,16 +64,25 @@ export function TimelineItem({
           <div className="w-1/2 pl-8">
             <div className="bg-gradient-to-br from-primary/20 to-secondary/20 rounded-2xl p-6 backdrop-blur-sm border border-border">
               <div className="flex items-center mb-2">
-                <span className={`${statusColor} text-gray-900 px-3 py-1 rounded-full text-sm font-semibold`}>
+                <span
+                  className={`${statusColor} text-white px-3 py-1 rounded-full text-sm font-semibold`}
+                >
                   {status}
                 </span>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">{title}</h3>
-              <p className="text-muted-foreground font-medium mb-2">{subtitle}</p>
+              <h3 className="text-xl font-semibold text-white mb-2">
+                {title}
+              </h3>
+              <p className="text-muted-foreground font-medium mb-2">
+                {subtitle}
+              </p>
               <p className="text-gray-600 text-sm">{period}</p>
               <p className="text-gray-600 mt-3">{description}</p>
               {url && (
-                <a href={url} className="text-primary hover:text-muted-foreground transition-colors text-sm mt-2 inline-block">
+                <a
+                  href={url}
+                  className="text-primary hover:text-muted-foreground transition-colors text-sm mt-2 inline-block"
+                >
                   {url}
                 </a>
               )}
