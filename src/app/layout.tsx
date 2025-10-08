@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio | Your Name",
-  description: "ポートフォリオサイト - フロントエンド開発者",
+  title: "Portfolio | arks22",
+  description: "Backend Engineer & AI-OCR SaaS Founder - Java×AWSマイクロサービスと生成AI×OCRのSaaS開発",
 };
 
 export default function RootLayout({
