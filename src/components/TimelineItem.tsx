@@ -20,18 +20,36 @@ interface TimelineItemProps {
 
 // 日付を数値に変換する関数
 function parseDate(dateStr: string): number {
-  const [year, month] = dateStr.split('-').map(Number);
+  const [year, month] = dateStr.split("-").map(Number);
   return year * 12 + month - 1; // 月を0ベースの数値に変換
 }
 
-// イベントが期間内にあるかチェックする関数
-function isEventInPeriod(eventDate: string, periods: Array<{startDate: string, endDate: string}>): boolean {
+// イベントが期間内にあるかチェックし、位置を計算する関数
+function calculateEventPosition(
+  eventDate: string,
+  periods: Array<{ startDate: string; endDate: string; title: string }>
+): { isInPeriod: boolean; parentPeriod?: string; position?: number } {
   const eventTime = parseDate(eventDate);
-  return periods.some(period => {
+
+  for (const period of periods) {
     const startTime = parseDate(period.startDate);
     const endTime = parseDate(period.endDate);
-    return eventTime >= startTime && eventTime <= endTime;
-  });
+
+    if (eventTime >= startTime && eventTime <= endTime) {
+      // 期間内での相対位置を計算（0-100%）
+      const totalDuration = endTime - startTime;
+      const eventOffset = eventTime - startTime;
+      const position = (eventOffset / totalDuration) * 100;
+
+      return {
+        isInPeriod: true,
+        parentPeriod: period.title,
+        position: Math.max(10, Math.min(90, position)), // 10-90%の範囲に制限
+      };
+    }
+  }
+
+  return { isInPeriod: false };
 }
 
 export function TimelineItem({
@@ -51,6 +69,31 @@ export function TimelineItem({
   icon,
   url,
 }: TimelineItemProps) {
+  // 期間データを取得（実際の実装では、親コンポーネントから渡すべき）
+  const periods = [
+    {
+      startDate: "2022-04",
+      endDate: "2024-03",
+      title: "新潟大学大学院自然科学研究科",
+    },
+    { startDate: "2018-04", endDate: "2022-03", title: "新潟大学" },
+    {
+      startDate: "2024-04",
+      endDate: "2024-12",
+      title: "株式会社インフキュリオン",
+    },
+    {
+      startDate: "2024-10",
+      endDate: "2024-12",
+      title: "YOMLL（AI-OCRサービス）",
+    },
+  ];
+
+  let eventPosition = null;
+  if (type === "event" && eventDate) {
+    eventPosition = calculateEventPosition(eventDate, periods);
+  }
+
   return (
     <div className="relative flex items-center">
       {isLeft ? (
@@ -89,11 +132,24 @@ export function TimelineItem({
               <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white top-0 z-10"></div>
               <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white bottom-0 z-10"></div>
               {/* 色付きの線（メインのタイムラインの隣に表示） */}
-              <div className={`absolute left-1/2 transform translate-x-2 w-3 h-full ${lineColor} z-5 rounded-full`}></div>
+              <div
+                className={`absolute left-1/2 transform translate-x-2 w-3 h-full ${lineColor} z-5 rounded-full`}
+              ></div>
             </>
           ) : (
-            // 単発のイベント：四角形で区別
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-lg border-4 border-white z-10"></div>
+            // 単発のイベント：期間内に配置
+            <>
+              {eventPosition?.isInPeriod ? (
+                // 期間内のイベント：親期間の線内に配置
+                <div
+                  className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-lg border-4 border-white z-10"
+                  style={{ top: `${eventPosition.position}%` }}
+                ></div>
+              ) : (
+                // 期間外のイベント：通常の位置
+                <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-lg border-4 border-white z-10"></div>
+              )}
+            </>
           )}
           <div className="w-1/2 pl-8"></div>
         </>
@@ -106,11 +162,24 @@ export function TimelineItem({
               <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white top-0 z-10"></div>
               <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white bottom-0 z-10"></div>
               {/* 色付きの線（メインのタイムラインの隣に表示） */}
-              <div className={`absolute left-1/2 transform -translate-x-5 w-3 h-full ${lineColor} z-5 rounded-full`}></div>
+              <div
+                className={`absolute left-1/2 transform -translate-x-5 w-3 h-full ${lineColor} z-5 rounded-full`}
+              ></div>
             </>
           ) : (
-            // 単発のイベント：四角形で区別
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-lg border-4 border-white z-10"></div>
+            // 単発のイベント：期間内に配置
+            <>
+              {eventPosition?.isInPeriod ? (
+                // 期間内のイベント：親期間の線内に配置
+                <div
+                  className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-lg border-4 border-white z-10"
+                  style={{ top: `${eventPosition.position}%` }}
+                ></div>
+              ) : (
+                // 期間外のイベント：通常の位置
+                <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-lg border-4 border-white z-10"></div>
+              )}
+            </>
           )}
           <div className="w-1/2 pl-8">
             <div
