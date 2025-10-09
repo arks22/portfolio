@@ -1,9 +1,10 @@
-import { TimelineItem } from "@/components/TimelineItem";
 import {
+  TimelineItem,
   PeriodItem as TimelinePeriodItem,
   EventItem as TimelineEventItem,
   TimelineLayout,
   TimelineEventWithLayout,
+  timelineIconMap,
 } from "@/components/TimelineItem";
 
 interface ExperienceSectionProps {
@@ -251,7 +252,7 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
         <h2 className="text-4xl font-bold text-gray-900 text-center mb-16">
           Experience
         </h2>
-        <div className="relative">
+        <div className="relative hidden md:block">
           <div
             className="absolute left-1/2 top-0 -translate-x-1/2 w-1 bg-gradient-to-b from-primary to-primary/80"
             style={{ height: `${timelineHeight}px` }}
@@ -275,6 +276,103 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
                 events={events}
               />
             ))}
+          </div>
+        </div>
+
+        <div className="md:hidden mt-12">
+          <div className="relative pl-6">
+            <div className="absolute left-2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary via-primary/40 to-transparent" />
+            <div className="space-y-10">
+              {adjustedTimeline.map(({ period, events }, index) => {
+                const PeriodIcon =
+                  period.icon in timelineIconMap
+                    ? timelineIconMap[period.icon as keyof typeof timelineIconMap]
+                    : undefined;
+
+                return (
+                  <div
+                    key={`${period.title}-${period.startDate}-mobile-${index}`}
+                  className="space-y-4 relative"
+                  >
+                    <div className="absolute left-[-22px] top-3 h-3 w-3 rounded-full border-[3px] border-white bg-primary/80" />
+                    <div
+                      className={`${period.cardBgColor} rounded-2xl p-5 border border-border shadow-lg backdrop-blur-sm`}
+                    >
+                      <div className="flex items-center justify-between gap-4 mb-3">
+                        <div className="flex items-center gap-2 text-left">
+                          {PeriodIcon && (
+                            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gray-100 text-gray-500">
+                              <PeriodIcon className="h-3.5 w-3.5" strokeWidth={2} />
+                            </span>
+                          )}
+                          <h3 className="text-lg font-semibold text-gray-900">
+                            {period.title}
+                          </h3>
+                        </div>
+                        <span className="bg-gray-900 text-white px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
+                          {period.status}
+                        </span>
+                      </div>
+                      {period.subtitle && (
+                        <p className="text-muted-foreground font-medium mb-1 text-left">
+                          {period.subtitle}
+                        </p>
+                      )}
+                      <p className="text-gray-600 text-sm leading-relaxed text-left">
+                        {period.description}
+                      </p>
+                      {period.url && (
+                        <a
+                          href={period.url}
+                          className="text-primary hover:text-muted-foreground transition-colors text-sm mt-3 inline-block"
+                        >
+                          {period.url}
+                        </a>
+                      )}
+                    </div>
+
+                    {events.map((event, eventIndex) => {
+                      const EventIcon =
+                        event.data.icon in timelineIconMap
+                          ? timelineIconMap[
+                              event.data.icon as keyof typeof timelineIconMap
+                            ]
+                          : undefined;
+
+                      return (
+                        <div
+                          key={`${event.data.title}-${eventIndex}-mobile-event`}
+                          className="bg-white rounded-xl p-4 border border-border shadow-md relative"
+                        >
+                          <div className="absolute left-[-21px] top-4 h-2.5 w-2.5 rounded-full border-[3px] border-white bg-gray-300" />
+                          <div className="flex items-center justify-between gap-3 mb-2">
+                            <div className="flex items-center gap-2">
+                              {EventIcon && (
+                                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gray-100 text-gray-500">
+                                  <EventIcon
+                                    className="h-3.5 w-3.5"
+                                    strokeWidth={2}
+                                  />
+                                </span>
+                              )}
+                              <h4 className="text-base font-semibold text-gray-900 text-left">
+                                {event.data.title}
+                              </h4>
+                            </div>
+                            <span className="bg-gray-900 text-white px-3 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap">
+                              {event.data.status}
+                            </span>
+                          </div>
+                          <p className="text-gray-600 text-sm leading-relaxed text-left">
+                            {event.data.description}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

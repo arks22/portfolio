@@ -58,7 +58,7 @@ interface TimelineItemProps {
 const LINE_OFFSET_PX = 32;
 const CARD_GAP_PX = LINE_OFFSET_PX + 16;
 
-const periodIconMap = {
+export const timelineIconMap = {
   Briefcase,
   Rocket,
   GraduationCap,
@@ -76,8 +76,8 @@ export function TimelineItem({ period, layout, events }: TimelineItemProps) {
       ? { paddingRight: `${CARD_GAP_PX}px` }
       : { paddingLeft: `${CARD_GAP_PX}px` };
   const IconComponent =
-    period.icon in periodIconMap
-      ? periodIconMap[period.icon as keyof typeof periodIconMap]
+    period.icon in timelineIconMap
+      ? timelineIconMap[period.icon as keyof typeof timelineIconMap]
       : undefined;
 
   return (
@@ -171,8 +171,10 @@ export function TimelineItem({ period, layout, events }: TimelineItemProps) {
               ? { paddingRight: `${CARD_GAP_PX}px` }
               : { paddingLeft: `${CARD_GAP_PX}px` };
           const EventIcon =
-            event.data.icon in periodIconMap
-              ? periodIconMap[event.data.icon as keyof typeof periodIconMap]
+            event.data.icon in timelineIconMap
+              ? timelineIconMap[
+                  event.data.icon as keyof typeof timelineIconMap
+                ]
               : undefined;
 
           return (
