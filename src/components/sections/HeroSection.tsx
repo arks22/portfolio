@@ -4,6 +4,17 @@ import { ProfileImage } from "@/components/ProfileImage";
 import Image from "next/image";
 
 export function HeroSection() {
+  const heroBadges = [
+    "マイクロサービス",
+    "Java",
+    "Python",
+    "AWS Serverless",
+    "CI/CD",
+    "生成AI活用",
+    "データサイエンス",
+    "副業・業務委託 OK",
+  ];
+
   return (
     <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto text-center">
@@ -23,10 +34,16 @@ export function HeroSection() {
           <p className="text-xl md:text-2xl text-primary mb-8">
             バックエンドエンジニア & AI/ML エンジニア
           </p>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-12">
-            Java×AWSマイクロサービスでバックエンド・サーバレス基盤を担当しつつ、
-            生成AI×OCRのSaaS（YOMLL）をリリース・運用中。修士研究ではNASA SDO/AIAデータを用いた太陽活動の動画予測モデルを構築し、AI応用の知見を磨きました。副業・業務委託で開発支援可能です。
-          </p>
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
+            {heroBadges.map((badge) => (
+              <span
+                key={badge}
+                className="rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-medium text-primary/80"
+              >
+                {badge}
+              </span>
+            ))}
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
