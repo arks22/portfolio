@@ -24,7 +24,7 @@ export default function Home() {
       <footer className="py-8 px-4 sm:px-6 lg:px-8 bg-gray-100 border-t border-gray-200">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-gray-600">
-            © 2024 佐々木明良. All rights reserved.
+            © Akira SASAKI. All rights reserved.
           </p>
         </div>
       </footer>
