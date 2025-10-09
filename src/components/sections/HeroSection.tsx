@@ -25,7 +25,7 @@ export function HeroSection() {
           </p>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-12">
             Java×AWSマイクロサービスでバックエンド・サーバレス基盤を担当しつつ、
-            生成AI×OCRのSaaS（YOMLL）をリリース・運用中。副業・業務委託で開発支援可能です。
+            生成AI×OCRのSaaS（YOMLL）をリリース・運用中。修士研究ではNASA SDO/AIAデータを用いた太陽活動の動画予測モデルを構築し、AI応用の知見を磨きました。副業・業務委託で開発支援可能です。
           </p>
         </div>
 
