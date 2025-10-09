@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 432" width="768" height="432">
+  <defs>
+    <linearGradient id="grad" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+  </defs>
+  <rect width="768" height="432" fill="url(#grad)" />
+  <g fill="#0f172a" font-family="'Segoe UI', 'Helvetica Neue', sans-serif" text-anchor="middle">
+    <text x="384" y="220" font-size="48" font-weight="600" letter-spacing="0.12em">PROJECT</text>
+  </g>
+</svg>

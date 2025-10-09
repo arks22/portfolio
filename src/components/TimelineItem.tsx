@@ -6,6 +6,7 @@ import {
   Trophy,
   Mic,
   BookOpen,
+  Code,
 } from "lucide-react";
 
 export interface PeriodItem {
@@ -64,6 +65,7 @@ const periodIconMap = {
   Trophy,
   Mic,
   BookOpen,
+  Code,
 } as const;
 
 export function TimelineItem({ period, layout, events }: TimelineItemProps) {

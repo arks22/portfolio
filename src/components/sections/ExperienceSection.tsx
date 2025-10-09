@@ -24,7 +24,7 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
   const MAX_SEGMENT_HEIGHT = 180;
   const PIXELS_PER_MONTH = 3;
   const SIDE_GAP = 12;
-  const PERIOD_CARD_HEIGHT = 220;
+  const PERIOD_CARD_HEIGHT = 225;
   const PERIOD_BOTTOM_MARGIN = 32;
   const EVENT_CARD_HEIGHT = 110;
   const EVENT_VERTICAL_GAP = 32;

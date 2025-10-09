@@ -1,4 +1,3 @@
-import { CodeBracketIcon } from "@heroicons/react/24/outline";
 import { ProjectCard } from "@/components/ProjectCard";
 
 interface ProjectsSectionProps {
@@ -19,9 +18,9 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
               title={project.title}
               description={project.description}
               technologies={project.technologies}
-              icon={<CodeBracketIcon className="w-16 h-16 text-gray-900" />}
-              gradientFrom={project.gradientFrom}
-              gradientTo={project.gradientTo}
+              imageSrc={project.imageSrc}
+              imageAlt={project.imageAlt}
+              links={project.links}
             />
           ))}
         </div>
